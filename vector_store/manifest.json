@@ -1,0 +1,7 @@
+{
+  "corpus_hash": "3d0356f60a94bb75184f136d8ef2d793",
+  "model": "all-MiniLM-L6-v2",
+  "dim": 384,
+  "documents": 40,
+  "passages": 317
+}
