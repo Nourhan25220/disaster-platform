@@ -2,7 +2,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import config
-from src import comparison, ui
+from src import art, comparison, ui
 
 ui.setup("Disaster Comparison", "⚖️")
 eng = ui.load_engine_or_stop()
@@ -14,6 +14,11 @@ b = c2.selectbox("Second disaster", config.CATEGORY_NAMES, index=1)
 if a == b:
     st.warning("Choose two different disasters.")
     st.stop()
+
+va, vs, vb = st.columns([2, 1, 2])
+for col, cat in ((va, a), (vb, b)):
+    col.markdown(f'<div style="text-align:center">{art.for_category(cat, 90)}<br><b>{cat}</b></div>', unsafe_allow_html=True)
+vs.markdown('<div style="text-align:center;font-size:2rem;padding-top:28px;color:#38bdf8">VS</div>', unsafe_allow_html=True)
 
 ov = comparison.term_overlap(eng.terms, a, b)
 m = st.columns(3)

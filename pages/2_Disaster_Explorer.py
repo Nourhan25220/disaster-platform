@@ -1,16 +1,17 @@
 import streamlit as st
 
 import config
-from src import ui
+from src import art, ui
 from src.disaster_explorer import FACETS, key_sentences
 
 ui.setup("Disaster Explorer", "🧭")
 eng = ui.load_engine_or_stop()
-ui.hero("🧭 Disaster Explorer", "Everything below is extracted from the source documents, with the file it came from.")
+ui.hero("🧭 Disaster Explorer", "Everything below is extracted from the source documents, with the file it came from.", art.volcano(120))
 
 tabs = st.tabs([f"{config.CATEGORY_ICONS[c]} {c}" for c in config.CATEGORY_NAMES])
 for tab, cat in zip(tabs, config.CATEGORY_NAMES):
     with tab:
+        st.markdown(art.banner(cat), unsafe_allow_html=True)
         docs = [d for d in eng.docs if d.category == cat]
         st.markdown("**Related documents**")
         cols = st.columns(4)

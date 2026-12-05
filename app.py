@@ -3,14 +3,15 @@ import plotly.express as px
 import streamlit as st
 
 import config
-from src import ui
+from src import art, ui
 
 ui.setup("Home", "🌐")
 eng = ui.load_engine_or_stop()
 
 ui.hero("🌐 Natural Disaster Intelligence Platform",
         "Search, explore and compare five types of natural disasters across 40 source documents, "
-        "using keyword (TF-IDF), semantic (Sentence Transformers + ChromaDB) and hybrid retrieval.")
+        "using keyword (TF-IDF), semantic (Sentence Transformers + ChromaDB) and hybrid retrieval.",
+        art.globe(170))
 
 c = st.columns(4)
 ui.stat(c[0], len(eng.docs), "Documents")
@@ -33,7 +34,7 @@ with left:
     cats = st.columns(5)
     for col, name in zip(cats, config.CATEGORY_NAMES):
         n = sum(1 for d in eng.docs if d.category == name)
-        ui.card(col, f"{config.CATEGORY_ICONS[name]} {name}", f"{n} documents")
+        ui.category_card(col, name, n)
 with right:
     dist = eng.doc_table.groupby("Category").size().reset_index(name="Documents")
     fig = px.pie(dist, names="Category", values="Documents", hole=0.55, color="Category", color_discrete_map=ui.CAT_COLORS)
